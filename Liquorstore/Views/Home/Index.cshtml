@@ -1,0 +1,37 @@
+﻿@model LiquorShop.Models.ViewModels.HomeVM
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<h1>Products</h1>
+<div class="row">
+    @foreach (var product in Model.Product)
+    {
+        <div class="col-md-3">
+            <div class="card">
+                <img src="@product.ImageUrl" class="card-img-top" alt="@product.Name" />
+                <div class="card-body">
+                    <h5 class="card-title">@product.Name</h5>
+                    <p class="card-text">$@product.Price</p>
+                    <p class="card-text">@product.Category</p>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<h1 class="mt-4">Recent Blogs</h1>
+<div class="row">
+    @foreach (var blog in Model.RecentBlog)
+    {
+        <div class="col-md-4">
+            <div class="card">
+                <img src="@blog.ImageUrl" class="card-img-top" alt="@blog.Title" />
+                <div class="card-body">
+                    <h5 class="card-title">@blog.Title</h5>
+                    <p class="card-text">@blog.Description</p>
+                </div>
+            </div>
+        </div>
+    }
+</div>
